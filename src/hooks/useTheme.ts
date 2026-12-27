@@ -1,24 +1,17 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useState } from "react";
 
+// index.html sets the initial class before first paint, so the DOM is the source of truth.
 export function useTheme() {
-  const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme === 'dark';
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains("dark")
+  );
 
-  const updateTheme = useCallback((dark: boolean) => {
-    // Simply add or remove the dark class
-    document.documentElement.classList[dark ? 'add' : 'remove']('dark');
+  const toggleTheme = useCallback(() => {
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setIsDark(next);
   }, []);
 
-  useEffect(() => {
-    // Apply theme immediately
-    updateTheme(isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }, [isDark, updateTheme]);
-
-  return { isDark, setIsDark };
+  return { isDark, toggleTheme };
 }
