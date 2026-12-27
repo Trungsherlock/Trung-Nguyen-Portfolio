@@ -1,5 +1,4 @@
 import { Github, Linkedin } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
 // import { FaXTwitter } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si"; // LeetCode & HackerRank icons
 // import { MdEmojiEvents } from "react-icons/md"; // Unstop icon (closest match)
@@ -14,11 +13,6 @@ const links = [
     href: "https://www.linkedin.com/in/trung-nguyen-hn2202/",
     icon: <Linkedin className="w-6 h-6 text-[#0077B5]" />,
     label: "LinkedIn",
-  },
-  {
-    href: "https://wa.me/917673825079",
-    icon: <FaWhatsapp className="w-6 h-6 text-[#25D366]" />,
-    label: "WhatsApp",
   },
   {
     href: "https://leetcode.com/u/TrungXO/",
