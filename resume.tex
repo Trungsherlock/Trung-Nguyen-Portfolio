@@ -1,0 +1,340 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+
+\pdfgentounicode=1
+\pdfglyphtounicode{map-marker-alt}{0020}
+\pdfglyphtounicode{phone-alt}{0020}
+\pdfglyphtounicode{envelope}{0020}
+\pdfglyphtounicode{linkedin}{0020}
+\pdfglyphtounicode{github}{0020}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% ---------- SECTION SPACING ----------
+\titleformat{\section}
+  {\scshape\raggedright\large}
+  {}{0em}{}
+  [\color{black}\titlerule]
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+
+% ---------- RESUME ITEMS ----------
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+
+% ---------- EXPERIENCE / EDUCATION ----------
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \text{\small #4} \\
+  \end{tabular*}
+}
+
+\newcommand{\resumeSub}[4]{
+  \item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \text{\small #4}
+  \end{tabular*}
+}
+
+% ---------- PROJECTS ----------
+\newcommand{\resumeProjectHeading}[3]{
+  \item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \small #1 & #2 \\
+  \end{tabular*}
+  \if\relax\detokenize{#3}\relax\else
+    \vspace{1pt}
+    {\small\textit{#3}}\par
+  \fi
+}
+
+
+% ---------- LIST SPACING ----------
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[
+    leftmargin=0.15in,
+    label={},
+    itemsep=3pt,
+    topsep=0pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}
+}
+
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[
+    leftmargin=0.25in,
+    label={\tiny\textbullet},
+    itemsep=2.5pt,
+    topsep=0pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}
+
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}
+}
+
+% MASTER RESUME: every confirmed project, job and skill (built work only). Source for tailored one-page versions; not meant to be sent as is.
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+{\Huge \textbf{Trung Nguyen}} \\ \vspace{1pt}
+\small
+\faPhone\ 413-425-3931 $|$
+\faEnvelope\ \href{mailto:trungnguyenquochn2202@gmail.com}{trungnguyenquochn2202@gmail.com} $|$
+\faLinkedin\ \href{https://linkedin.com/in/trung-nguyen-hn2202}{in/trung-nguyen-hn2202} $|$
+\faGithub\ \href{https://github.com/Trungsherlock}{Trungsherlock}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{education}
+\resumeSubHeadingListStart
+\resumeSub
+{University of Massachusetts, Amherst}{Amherst, MA}
+{M.S. Computer Science (Dec 2025); B.S. Computer Science and Mathematics, Cum Laude (Feb 2025)}{GPA: 3.9}
+\item \small{\textbf{Relevant Coursework:} Algorithms, Software Engineering, Computer Systems Principles, Data Management, Systems for Data Science, Machine Learning, Artificial Intelligence, Advanced NLP, Information Retrieval, Reinforcement Learning, Robotics (SLAM, path planning, behavior trees, ROS 2)}
+\item \small{\textbf{Certification:} AWS Certified Cloud Practitioner (Oct 2025)}
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{technical skills}
+\begin{itemize}[leftmargin=0.15in, label={}, topsep=1pt, itemsep=0pt]
+\small{\item{
+\textbf{Languages:} Python, TypeScript, JavaScript, SQL, C\#, C++, Go, Rust, Lua, HTML, CSS \\
+\textbf{Backend:} FastAPI, Django, Node.js, Express.js, .NET 8, ADO.NET, REST APIs, webhooks, SSE, OAuth 2.0, Stripe \\
+\textbf{Frontend \& Mobile:} React, Next.js, React Native, Blockly, VS Code API, i18n \\
+\textbf{AI \& LLMs:} AI agents, tool calling, RAG, LangGraph, LLM APIs (Claude, OpenAI), MiniLM embeddings, hybrid search, LLM reranking and routing, schema-validated output, evaluation harnesses, prompt injection defense, human review, agentic coding tools \\
+\textbf{ML \& Robotics:} PyTorch, LoRA, BERT, LLaMA-2, Mistral, PCA, PPO, multi-agent RL (PettingZoo, OpenRL, RSL-RL), Pymunk, ROS, YOLOv5, MediaPipe, PID control, GPU profiling \\
+\textbf{Databases \& Search:} PostgreSQL, pgvector, DynamoDB, MongoDB, Redis, SQLite, Firebase Firestore \\
+\textbf{Messaging \& Data:} Kafka, SQS, RabbitMQ, Celery, transactional outbox, idempotency, dead-letter queues, reconciliation \\
+\textbf{AWS:} Lambda, ECS Fargate, Step Functions, EventBridge, SQS, SNS, CloudWatch, DynamoDB, EC2, S3, CloudFront \\
+\textbf{DevOps \& Monitoring:} Docker, Docker Compose, Kubernetes, Terraform, GitHub Actions, GitLab CI, Nginx, Cloudflare, Linux, Grafana Cloud, Prometheus, blue/green deploys \\
+\textbf{Testing \& Design:} xUnit, unit and regression tests, load tests, test-first development, code review, Git, UML, OOP \\
+\textbf{Spoken Languages:} English, Vietnamese}}
+\end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{experience}
+    \resumeSubHeadingListStart
+
+\resumeSubheading
+  {ValueGlance}{Apr 2026 -- Present}
+  {Software Engineer Intern}{San Jose, CA (Remote)}
+\resumeItemListStart
+    \resumeItem{Shipped a Python \textbf{AI research agent} as a REST API on AWS Lambda, with tool calling, a stock screener, and RAG over SEC filings; research time cut from \textbf{2 hours to 30 s} for \textbf{100+ users}.}
+    \resumeItem{Improved the agent's retrieval by combining BM25 and vector search with a cross-encoder reranker.}
+    \resumeItem{Developed an LLM stock screener with \textbf{schema-validated} filters over \textbf{19 metrics}, used \textbf{500+ times/week}.}
+    \resumeItem{Tested the screener on \textbf{500 held-out queries} before release: \textbf{94\% accuracy}, with user setup time cut \textbf{65\%}.}
+    \resumeItem{Cut AI service \textbf{p95 latency from 6.2s to 3.8s} with timeouts and automatic fallback across five LLM providers.}
+    \resumeItem{Raised \textbf{2,000-job/month} backtesting completion from \textbf{87\% to 99.5\%} with SQS retries and dead-letter queues.}
+    \resumeItem{Processed up to \textbf{36 years} of market data per backtest, running \textbf{5} time periods in parallel.}
+    \resumeItem{Designed idempotent usage billing on DynamoDB, with \textbf{zero duplicate charges in 500K+ requests}.}
+    \resumeItem{Automated daily updates for \textbf{7,000 tickers} with EventBridge, Step Functions, and ECS Fargate, saving \textbf{90 hours/month}.}
+    \resumeItem{Built a custom Lambda retry flow for failed data jobs, then moved the retries to Step Functions.}
+    \resumeItem{Set up CloudWatch custom metrics, per-environment SNS alarms, dashboards, and failure alerts for scheduled jobs.}
+    \resumeItem{Ship features with agentic coding tools, managing prompts and context across Python, AWS, and PostgreSQL.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Human-Centered Robotics Lab, UMass Amherst}{Jun 2025 -- Sep 2025}
+{Robotics Simulation Research Intern}{Amherst, MA}
+\resumeItemListStart
+    \resumeItem{Built a multi-agent RL environment (PettingZoo, Pymunk) of \textbf{two Unitree Go1 robots} pushing an object together.}
+    \resumeItem{Trained cooperative pushing policies with \textbf{PPO} using OpenRL and RSL-RL.}
+    \resumeItem{Wrote \textbf{ROS} perception and control for a Triton robot: YOLOv5 person detection, MediaPipe hand gestures, smoothed PID following, and obstacle avoidance, developed in simulation first.}
+\resumeItemListEnd
+
+\resumeSubheading
+{CYOBot}{Jun 2024 -- Sep 2024}
+{Backend Engineer Intern}{Jersey City, NJ (Remote)}
+\resumeItemListStart
+    \resumeItem{Added \textbf{React/Next.js} and TypeScript features to a portal that turns Blockly blocks into Python run on robots.}
+    \resumeItem{Made the portal available in \textbf{4 languages} (English, Vietnamese, French, Chinese) with i18n.}
+    \resumeItem{Modeled in-app currency as a \textbf{PostgreSQL} ledger and source of truth, handling \textbf{120K+ transactions/month}.}
+    \resumeItem{Moved Shopify and email syncs to a transactional outbox so failed signups send nothing; signup \textbf{p95 1.2s to 180ms}.}
+    \resumeItem{Wrote Node.js and PostgreSQL services for student code submissions, streaks, and grading.}
+    \resumeItem{Automated code submission and reviewer sync with event-driven GitHub webhooks.}
+    \resumeItem{Introduced staging and blue/green deploys with Docker and GitHub Actions; deploy downtime \textbf{10 min to zero}.}
+\resumeItemListEnd
+
+\resumeSubheading
+{University of Massachusetts Amherst}{Jun 2023 -- Sep 2023}
+{Undergraduate Research Volunteer}{Amherst, MA}
+\resumeItemListStart
+    \resumeItem{Wrote GPU profiling tools in \textbf{PyTorch} to find memory bottlenecks in \textbf{LoRA fine-tuning} of BERT.}
+    \resumeItem{Ran PyTorch gradient experiments and studied memory and performance trade-offs of BERT for mobile devices.}
+    \resumeItem{Presented the findings and proposed optimization strategies to the research group.}
+\resumeItemListEnd
+
+\resumeSubheading
+{FPT Software}{Jun 2022 -- Sep 2022}
+{Software Engineer Intern}{Hanoi, Vietnam}
+\resumeItemListStart
+    \resumeItem{Created a role-based assessment generator with recruiters, cutting their setup time from \textbf{15 min to under 30 s}.}
+    \resumeItem{Developed REST APIs with Node.js, Express.js, and SQLite, moving interview scheduling to \textbf{RabbitMQ} background jobs to reduce latency \textbf{65\%}.}
+    \resumeItem{Sped up deploys \textbf{12\%} across \textbf{20+ microservices} with parallel GitLab CI builds and Docker layer caching.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------OPEN SOURCE-----------
+\section{open source}
+\resumeSubHeadingListStart
+\resumeSubheading
+  {LiteLLM (BerriAI) $|$ \small{Python, Rust}}{Dec 2026}
+  {Open Source Contributor, open-source LLM gateway}{}
+\resumeItemListStart
+    \resumeItem{Cached model metadata across \textbf{5} proxy auth, pricing and rate-limit checks, cutting median proxy overhead \textbf{98.6\%} (8.8 s to \textbf{126 ms}) at 500 deployments.}
+    \resumeItem{Cut requests slower than 4 s from \textbf{66/66 to 0/66} in an 11-minute multi-worker test with Redis and PostgreSQL.}
+    \resumeItem{Kept cached prices, budgets, and rate limits correct after updates using pricing versions and cache-clear generations.}
+    \resumeItem{Fixed a deadlock when scheduled prices take effect; all \textbf{48} later requests completed and billed the new price.}
+    \resumeItem{Fixed a billing bug where Hosted vLLM rerank requests logged \textbf{\$0} cost despite configured pricing.}
+    \resumeItem{Added token-based billing and unit tests for each pricing mode, approved in maintainer code review.}
+    \resumeItem{Added per-deployment cost discounts in Python and Rust; regression tests caught \textbf{3} integration issues, all fixed.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{projects}
+    \resumeSubHeadingListStart
+
+% MailSherlock: updated Dec 27, 2026. Use the first 4 bullets first; swap in the others to match the job.
+\resumeProjectHeading
+    {\textbf{MailSherlock} $|$ \textbf{Python, FastAPI, LangGraph, Claude API, MongoDB, Kafka, AWS}}{\href{https://mailsherlock.space}{mailsherlock.space}}
+    {AI email assistant: ask questions in plain English and get answers from your inbox; \textbf{160+ users}.}
+    \resumeItemListStart
+        \resumeItem{Built an \textbf{LLM agent} with 5 read-only tools using LangGraph, the Claude API, and FastAPI, raising correct answers from \textbf{17\% to 92\%} on a 52-question synthetic benchmark.}
+        \resumeItem{Developed hybrid email search (\textbf{BM25 + MiniLM embeddings}) with LLM reranking, placing the right email first for \textbf{96\%} of 122 test queries, up from \textbf{75\%} without reranking.}
+        \resumeItem{Designed an \textbf{LLM evaluation harness} with dev/held-out splits and replay of saved responses, cutting a 213-question run to \textbf{\$0.24} and re-scoring to \textbf{\$0}.}
+        \resumeItem{Automated Docker deployments to \textbf{AWS EC2} with GitHub Actions, gating each release on \textbf{5} CI jobs, \textbf{1,000+} automated tests, and a startup health check.}
+        \resumeItem{Wrote a Gmail sync service with \textbf{OAuth 2.0} that reconciles new, read, and deleted mail every 10 minutes; MongoDB TTL indexes delete messages after 15 days.}
+        \resumeItem{Created an LLM pipeline that extracts tasks and deadlines from new email, finding \textbf{all 52} expected tasks with 2 of 75 items shown in error, at about \textbf{\$0.10} per user per month.}
+        \resumeItem{Added an \textbf{LLM router} that sends simple questions to a single search and complex ones to an agent, choosing correctly on \textbf{95\%} of 233 test questions.}
+        \resumeItem{Hardened the agent against \textbf{prompt injection} by giving its 5 tools no write access and requiring a user click for every change made from chat.}
+        \resumeItem{Shipped email monitoring that detected \textbf{25 of 25} awaited emails, with false alerts on 2 of 69 others.}
+        \resumeItem{Redesigned the \textbf{React and TypeScript} chat interface, with replies streamed over Server-Sent Events and one-click links from each answer to its source email.}
+        % Kafka, Kubernetes, LangGraph and PostgreSQL confirmed by Trung on Dec 27, 2026.
+        \resumeItem{Set up a \textbf{Kafka} pipeline that keeps the email search index in sync.}
+        \resumeItem{Added sync checkpoints in \textbf{PostgreSQL}, so interrupted ingestion into MongoDB resumes where it stopped.}
+        \resumeItem{Deployed on \textbf{Kubernetes}, with Nginx and Cloudflare for TLS, DNS, routing, and streaming.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{Sales Signal Agent} $|$ \textbf{Python, FastAPI, LLM APIs, HubSpot API, Slack API}}{}
+    {Multi-step AI workflow that turns product usage into sales tasks with written briefs.}
+    \resumeItemListStart
+        \resumeItem{Raised signal precision from \textbf{58\% (rules only) to 85\%} at \textbf{77\% recall}, evaluated on 40 labeled accounts.}
+        \resumeItem{Cut account review and outreach prep from \textbf{6.5 to 2 min} with LLM-written briefs and email drafts.}
+        \resumeItem{Added a Slack approve/edit/reject step so a person reviews every AI action, with each decision logged in HubSpot.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{Moey} $|$ \textbf{Python, Django, PostgreSQL, pgvector, Celery, Redis, Terraform, Grafana}}{\href{https://moeyhub.com}{moeyhub.com}}
+    {Product discovery platform with personalized feeds and search, running in production.}
+    \resumeItemListStart
+        \resumeItem{Developed personalized feeds, ranking, duplicate detection, and hybrid search with \textbf{pgvector} embeddings.}
+        \resumeItem{Created a \textbf{Celery and Redis} analytics pipeline with idempotent ingestion and atomic aggregation.}
+        \resumeItem{Enforced upload quotas with \textbf{PostgreSQL locks} and background reconciliation, so counts stay correct under load.}
+        \resumeItem{Automated deploys, backups, and migrations on a \textbf{Linux} server with Docker, Terraform, and GitHub Actions.}
+        \resumeItem{Set up Terraform-managed \textbf{Grafana Cloud} alerts with synthetic HTTPS checks and Prometheus worker heartbeats.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{AgentDock} $|$ \textbf{TypeScript, Node.js, React, VS Code API}}{}
+    {Live view of AI coding agents inside VS Code.}
+    \resumeItemListStart
+        \resumeItem{Created a VS Code extension that shows each agent's status, memory, and LLM cost in one panel; \textbf{100+ installs}.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{Caching Reverse Proxy} $|$ \textbf{Go, Redis, Lua, HTTP}}{}
+    {HTTP reverse proxy that caches responses in front of a slow backend.}
+    \resumeItemListStart
+        \resumeItem{Lowered \textbf{p99 latency from 103 to 16 ms} and raised throughput \textbf{23x} vs.\ no caching in local load tests.}
+        \resumeItem{Stopped cache stampedes with atomic Redis Lua scripts: \textbf{100 concurrent requests} make 1 backend call, not 2.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{LSM-Tree Storage Engine} $|$ \textbf{C++14, Linux}}{}
+    {Persistent key-value store using the design behind LevelDB and RocksDB.}
+    \resumeItemListStart
+        \resumeItem{Implemented skip-list memtables that flush to sorted SSTables, with a \textbf{write-ahead log} replayed on restart.}
+        \resumeItem{Added crash-safe \textbf{compaction}, so a crash loses no writes and deleted keys never come back.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{Trade Event Processor} $|$ \textbf{C\#, .NET 8, Kafka, ADO.NET, PostgreSQL, xUnit, GitHub Actions}}{}
+    {A .NET service that validates and stores trade events streamed from Kafka.}
+    \resumeItemListStart
+        \resumeItem{Wrote a \textbf{C\#} service with object-oriented models that validates trade events and stores them through ADO.NET.}
+        \resumeItem{Developed it test-first with \textbf{xUnit}, ran builds in GitHub Actions, and documented the design in UML.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{LLM Representation Analysis} $|$ \textbf{Python, PyTorch, LLaMA-2, Mistral}}{}
+    {Study of how two open language models represent the same prompt.}
+    \resumeItemListStart
+        \resumeItem{Compared prompt-context representations across LLaMA-2 and Mistral layers with \textbf{PCA} and cluster plots.}
+        \resumeItem{Filtered outliers with quantile thresholds to keep cluster patterns readable across layers.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{FoundIt} $|$ \textbf{Next.js, PostgreSQL, OAuth 2.0, OpenAI API}}{}
+    {Platform for developers to find and discuss project ideas.}
+    \resumeItemListStart
+        \resumeItem{Led a team of \textbf{6} to build the platform with AI-powered search and OAuth sign-in; later rebuilt as Moey.}
+    \resumeItemListEnd
+
+\resumeProjectHeading
+    {\textbf{Blind Date App} $|$ \textbf{React Native, Firebase Firestore, Yelp Fusion API}}{}
+    {Mobile app that pairs people who like the same kinds of restaurants.}
+    \resumeItemListStart
+        \resumeItem{Developed a mobile app that matches users by restaurant taste and recommends places to meet.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\end{document}

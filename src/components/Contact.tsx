@@ -1,59 +1,48 @@
-import { SectionTitle } from "./ui/SectionTitle";
-import { ContactForm } from "./ui/ContactForm";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { profile } from "../data/resume";
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked: the address is still there to select or click.
+    }
+  };
+
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-netflix-black">
-      <div className="container mx-auto px-4">
-        <SectionTitle>Get In Touch</SectionTitle>
-
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
-          {/* Left Column: Contact Info */}
-          <div className="bg-white dark:bg-netflix-dark-gray border border-gray-200 dark:border-netflix-gray p-8 rounded-lg shadow-lg netflix-card-hover">
-            <h3 className="text-2xl font-semibold mb-6 text-gray-800 dark:text-white">
-              Let's Connect
-            </h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-8">
-              I'm always open to discussing new projects, creative ideas, or
-              opportunities to be part of your visions.
-            </p>
-
-            <div className="space-y-4">
-              <a
-                href="mailto:deepakmodi8676@gmail.com"
-                className="flex items-center gap-3 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-netflix-red"
-              >
-                <Mail className="w-6 h-6" />
-                <span>trungnguyenquochn2202@gmail.com</span>
-              </a>
-              <a
-                href="https://github.com/Trungsherlock"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-netflix-red"
-              >
-                <Github className="w-6 h-6" />
-                <span>github.com/Trungsherlock</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/trung-nguyen-hn2202/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-netflix-red"
-              >
-                <Linkedin className="w-6 h-6" />
-                <span>linkedin.com/in/trung-nguyen-hn2202</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="bg-white dark:bg-netflix-dark-gray border border-gray-200 dark:border-netflix-gray p-8 rounded-lg shadow-lg netflix-card-hover">
-            <ContactForm />
-          </div>
-        </div>
+    <div>
+      <p className="text-muted-foreground">The best way to reach me is email.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <a
+          href={`mailto:${profile.email}`}
+          className="link-draw text-[clamp(1rem,4.6vw,1.75rem)] font-medium tracking-tight"
+        >
+          {profile.email}
+        </a>
+        <button
+          type="button"
+          onClick={copyEmail}
+          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-muted-foreground/50 hover:text-foreground"
+        >
+          {copied ? (
+            <Check key="check" aria-hidden className="pop size-3.5 text-accent" />
+          ) : (
+            <Copy key="copy" aria-hidden className="size-3.5" />
+          )}
+          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        </button>
       </div>
-    </section>
+    </div>
   );
 }
