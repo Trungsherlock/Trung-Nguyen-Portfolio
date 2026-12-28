@@ -9,8 +9,12 @@ export interface Project {
   linkLabel?: "Website" | "GitHub";
   /** Still image, 16:9. Also shown while the video loads. */
   image?: string;
-  /** Short silent clip, 16:9, e.g. "/assets/projects/moey.mp4". */
+  /** Short silent clip that loops in the card, 16:9. */
   video?: string;
+  /** Full-length video. Opens in a large player when the clip is clicked. */
+  demo?: string;
+  /** Looping illustration, used only when there is no video or image. */
+  art?: "search" | "feed" | "agents" | "blocks";
 }
 
 export interface Role {
@@ -18,7 +22,9 @@ export interface Role {
   href?: string;
   title: string;
   dates: string;
+  /** What the role was about. Always visible. */
   summary: string;
+  /** Results. Hidden until the visitor opens the job. */
   details: string[];
 }
 
@@ -43,6 +49,10 @@ export const projects: Project[] = [
     tags: ["Python", "FastAPI", "LangGraph", "Claude API", "MongoDB"],
     href: "https://mailsherlock.space",
     linkLabel: "Website",
+    image: "/assets/projects/mailsherlock-poster.webp",
+    video: "/assets/projects/mailsherlock-loop.mp4",
+    demo: "/assets/projects/mailsherlock-demo.mp4",
+    art: "search",
   },
   {
     title: "Moey",
@@ -53,6 +63,10 @@ export const projects: Project[] = [
     tags: ["Django", "PostgreSQL", "pgvector", "Celery", "Terraform"],
     href: "https://moeyhub.com",
     linkLabel: "Website",
+    image: "/assets/projects/moey-poster.webp",
+    video: "/assets/projects/moey-loop.mp4",
+    demo: "/assets/projects/moey-demo.mp4",
+    art: "feed",
   },
   {
     title: "AgentDock",
@@ -60,6 +74,10 @@ export const projects: Project[] = [
       "VS Code extension that shows each AI coding agent's status, memory, and cost in one panel.",
     result: "100+ installs.",
     tags: ["TypeScript", "Node.js", "React", "VS Code API"],
+    image: "/assets/projects/agentdock-poster.webp",
+    video: "/assets/projects/agentdock-loop.mp4",
+    demo: "/assets/projects/agentdock-demo.mp4",
+    art: "agents",
   },
   {
     title: "CYOBot Portal",
@@ -70,6 +88,7 @@ export const projects: Project[] = [
     href: "https://portal-ruddy-seven.vercel.app/",
     linkLabel: "Website",
     image: "/assets/projects/cyobot-portal.webp",
+    art: "blocks",
   },
 ];
 
@@ -77,24 +96,21 @@ export const moreProjects = [
   {
     title: "Sales Signal Agent",
     description:
-      "Turns product usage into sales tasks, with a person approving every AI action.",
+      "Turns product usage into sales tasks and email drafts that a person reviews in Slack.",
     stack: "Python",
+    href: "https://github.com/Trungsherlock/sales-signal-agent",
   },
   {
     title: "Caching Reverse Proxy",
     description: "Cut p99 latency from 103 ms to 16 ms in local load tests.",
     stack: "Go, Redis",
-  },
-  {
-    title: "LSM-Tree Storage Engine",
-    description:
-      "Key-value store with a write-ahead log and crash-safe compaction.",
-    stack: "C++",
+    href: "https://github.com/Trungsherlock/high-performance-api-gateway",
   },
   {
     title: "Trade Event Processor",
     description: "Validates and stores trade events streamed from Kafka.",
     stack: "C#, .NET",
+    href: "https://github.com/Trungsherlock/trading-event-processor",
   },
   {
     title: "Distributed Text Analytics",
@@ -118,12 +134,14 @@ export const experience: Role[] = [
     title: "Software Engineer Intern",
     dates: "Apr 2026 – Present",
     summary:
-      "Shipped an AI research agent that cut stock research from 2 hours to 30 seconds for 100+ users.",
+      "Building AI tools for stock research: a research agent, a stock screener, and the AWS pipelines that keep them fast and reliable.",
     details: [
+      "Shipped an AI research agent that cut research time from 2 hours to 30 seconds for 100+ users.",
       "Built an LLM stock screener used 500+ times a week, with 94% accuracy on 500 held-out queries.",
       "Cut AI service p95 latency from 6.2 s to 3.8 s with timeouts and fallback across five LLM providers.",
-      "Designed usage billing on DynamoDB with zero duplicate charges in 500K+ requests.",
       "Raised backtest completion from 87% to 99.5%, across 2,000 jobs a month.",
+      "Designed usage billing on DynamoDB with zero duplicate charges in 500K+ requests.",
+      "Automated daily updates for 7,000 tickers, saving 90 hours a month.",
     ],
   },
   {
@@ -132,9 +150,11 @@ export const experience: Role[] = [
     title: "Open Source Contributor",
     dates: "Dec 2026",
     summary:
-      "Cut median proxy overhead 98.6%, from 8.8 s to 126 ms, at 500 deployments.",
+      "Making a popular open-source LLM gateway faster and its billing more accurate, in Python and Rust.",
     details: [
+      "Cut median proxy overhead 98.6%, from 8.8 s to 126 ms, at 500 deployments.",
       "Cut requests slower than 4 s from 66 of 66 to none in an 11-minute multi-worker test.",
+      "Fixed a deadlock that happened when scheduled prices took effect.",
       "Fixed a billing bug that logged $0 for hosted vLLM rerank requests.",
       "Added per-deployment cost discounts in Python and Rust.",
     ],
@@ -144,9 +164,10 @@ export const experience: Role[] = [
     title: "Robotics Simulation Research Intern",
     dates: "Jun – Sep 2025",
     summary:
-      "Trained two simulated Unitree Go1 robots to push an object together, using PPO.",
+      "Taught simulated robots to work together with reinforcement learning, and wrote perception and control for a robot that follows people.",
     details: [
-      "Built the multi-agent reinforcement learning environment with PettingZoo and Pymunk.",
+      "Built a multi-agent environment in PettingZoo and Pymunk where two Unitree Go1 robots push an object together.",
+      "Trained the cooperative pushing policies with PPO, using OpenRL and RSL-RL.",
       "Wrote ROS perception and control for a Triton robot: person detection, hand gestures, following, and obstacle avoidance.",
     ],
   },
@@ -156,10 +177,13 @@ export const experience: Role[] = [
     title: "Backend Engineer Intern",
     dates: "Jun – Sep 2024",
     summary:
-      "Cut signup p95 latency from 1.2 s to 180 ms and deploy downtime from 10 minutes to zero.",
+      "Worked on the portal where students program robots, and on the backend behind it, from signups and in-app currency to deploys.",
     details: [
-      "Added features to a portal that turns Blockly blocks into Python run on robots.",
+      "Added features to a portal that turns Blockly blocks into Python run on robots, in 4 languages.",
+      "Cut signup p95 latency from 1.2 s to 180 ms by moving Shopify and email syncs to a transactional outbox.",
       "Modeled in-app currency as a PostgreSQL ledger handling 120K+ transactions a month.",
+      "Wrote services for student code submissions, streaks, and grading.",
+      "Introduced staging and blue/green deploys, cutting deploy downtime from 10 minutes to zero.",
     ],
   },
   {
@@ -167,9 +191,11 @@ export const experience: Role[] = [
     title: "Undergraduate Research Volunteer",
     dates: "Jun – Sep 2023",
     summary:
-      "Wrote PyTorch GPU profiling tools to find memory bottlenecks in LoRA fine-tuning of BERT.",
+      "Studied where BERT uses memory during fine-tuning, and what it takes to run it on mobile devices.",
     details: [
-      "Studied memory and performance trade-offs of BERT on mobile devices and presented the findings to the group.",
+      "Wrote PyTorch GPU profiling tools to find memory bottlenecks in LoRA fine-tuning of BERT.",
+      "Ran gradient experiments and studied memory and performance trade-offs for mobile devices.",
+      "Presented the findings and proposed optimization strategies to the research group.",
     ],
   },
   {
@@ -177,10 +203,11 @@ export const experience: Role[] = [
     title: "Software Engineer Intern",
     dates: "Jun – Sep 2022",
     summary:
-      "Cut recruiters' assessment setup from 15 minutes to under 30 seconds with a role-based generator.",
+      "Built hiring tools for recruiters, from assessments to interview scheduling, and sped up deploys.",
     details: [
+      "Created a role-based assessment generator that cut setup time from 15 minutes to under 30 seconds.",
       "Moved interview scheduling to RabbitMQ background jobs, reducing latency 65%.",
-      "Sped up deploys 12% across 20+ microservices with parallel GitLab CI builds.",
+      "Sped up deploys 12% across 20+ microservices with parallel GitLab CI builds and Docker layer caching.",
     ],
   },
 ];
@@ -204,16 +231,9 @@ export const education = [
 ];
 
 export const skills = [
-  "Python",
-  "TypeScript",
-  "Go",
-  "C++",
-  "React",
-  "FastAPI",
-  "LangGraph",
-  "PyTorch",
-  "PostgreSQL",
-  "Kafka",
-  "AWS",
-  "Docker",
+  { label: "Languages", items: ["Python", "TypeScript", "Go", "C++", "SQL"] },
+  { label: "AI", items: ["LangGraph", "RAG", "LLM evaluation", "PyTorch"] },
+  { label: "Backend", items: ["FastAPI", "Node.js", "PostgreSQL", "Redis", "Kafka"] },
+  { label: "Cloud", items: ["AWS", "Docker", "Kubernetes", "Terraform"] },
+  { label: "Frontend", items: ["React", "Next.js"] },
 ];
