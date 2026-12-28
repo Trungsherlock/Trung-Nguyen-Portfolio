@@ -16,7 +16,15 @@ export function ProjectCard({ title, description, result, tags, href, linkLabel,
       onPointerMove={trackPointer}
       className="spotlight group relative flex h-full flex-col rounded-2xl border border-border bg-card"
     >
-      <ProjectMedia title={title} href={href} image={image} video={video} demo={demo} art={art} />
+      <ProjectMedia
+        title={title}
+        href={href}
+        linkLabel={linkLabel}
+        image={image}
+        video={video}
+        demo={demo}
+        art={art}
+      />
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-baseline justify-between gap-3">

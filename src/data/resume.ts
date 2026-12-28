@@ -6,7 +6,7 @@ export interface Project {
   result: string;
   tags: string[];
   href?: string;
-  linkLabel?: "Website" | "GitHub";
+  linkLabel?: "Website" | "GitHub" | "Marketplace";
   /** Still image, 16:9. Also shown while the video loads. */
   image?: string;
   /** Short silent clip that loops in the card, 16:9. */
@@ -47,8 +47,8 @@ export const projects: Project[] = [
     result:
       "Raised correct answers from 17% to 92% on a 52-question synthetic benchmark.",
     tags: ["Python", "FastAPI", "LangGraph", "Claude API", "MongoDB"],
-    href: "https://mailsherlock.space",
-    linkLabel: "Website",
+    href: "https://github.com/Trungsherlock/mail-sherlock",
+    linkLabel: "GitHub",
     image: "/assets/projects/mailsherlock-poster.webp",
     video: "/assets/projects/mailsherlock-loop.mp4",
     demo: "/assets/projects/mailsherlock-demo.mp4",
@@ -59,10 +59,10 @@ export const projects: Project[] = [
     description:
       "Product discovery platform with personalized feeds, ranking, and search.",
     result:
-      "Hybrid search on pgvector embeddings, with duplicate detection built in.",
-    tags: ["Django", "PostgreSQL", "pgvector", "Celery", "Terraform"],
-    href: "https://moeyhub.com",
-    linkLabel: "Website",
+      "Makers get a dashboard of views, skips, saves, and prototype opens.",
+    tags: ["Django", "PostgreSQL", "Redis", "Celery", "Terraform"],
+    href: "https://github.com/Trungsherlock/moey",
+    linkLabel: "GitHub",
     image: "/assets/projects/moey-poster.webp",
     video: "/assets/projects/moey-loop.mp4",
     demo: "/assets/projects/moey-demo.mp4",
@@ -72,8 +72,10 @@ export const projects: Project[] = [
     title: "AgentDock",
     description:
       "VS Code extension that shows each AI coding agent's status, memory, and cost in one panel.",
-    result: "100+ installs.",
+    result: "170+ installs.",
     tags: ["TypeScript", "Node.js", "React", "VS Code API"],
+    href: "https://marketplace.visualstudio.com/items?itemName=trungsherlock2002.agentdock",
+    linkLabel: "Marketplace",
     image: "/assets/projects/agentdock-poster.webp",
     video: "/assets/projects/agentdock-loop.mp4",
     demo: "/assets/projects/agentdock-demo.mp4",

@@ -62,9 +62,12 @@ function ProjectVideo({ src, poster, title, inButton = false, paused = false }: 
   );
 }
 
-type ProjectMediaProps = Pick<Project, "title" | "href" | "image" | "video" | "demo" | "art">;
+type ProjectMediaProps = Pick<
+  Project,
+  "title" | "href" | "linkLabel" | "image" | "video" | "demo" | "art"
+>;
 
-export function ProjectMedia({ title, href, image, video, demo, art }: ProjectMediaProps) {
+export function ProjectMedia({ title, href, linkLabel, image, video, demo, art }: ProjectMediaProps) {
   const [demoOpen, setDemoOpen] = useState(false);
 
   if (video && demo) {
@@ -84,7 +87,13 @@ export function ProjectMedia({ title, href, image, video, demo, art }: ProjectMe
           </span>
         </button>
         {demoOpen && (
-          <DemoDialog title={title} src={demo} href={href} onClose={() => setDemoOpen(false)} />
+          <DemoDialog
+            title={title}
+            src={demo}
+            href={href}
+            linkLabel={linkLabel}
+            onClose={() => setDemoOpen(false)}
+          />
         )}
       </>
     );
