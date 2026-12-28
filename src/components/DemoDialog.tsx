@@ -5,11 +5,12 @@ interface DemoDialogProps {
   title: string;
   src: string;
   href?: string;
+  linkLabel?: string;
   onClose: () => void;
 }
 
 /** Full-length demo in a large player. Closes with the button, Esc, or a click outside. */
-export function DemoDialog({ title, src, href, onClose }: DemoDialogProps) {
+export function DemoDialog({ title, src, href, linkLabel, onClose }: DemoDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -41,7 +42,7 @@ export function DemoDialog({ title, src, href, onClose }: DemoDialogProps) {
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            Website
+            {linkLabel}
             <ArrowUpRight aria-hidden className="size-3.5" />
           </a>
         )}
